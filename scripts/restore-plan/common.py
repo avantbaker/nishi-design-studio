@@ -14,8 +14,22 @@ import urllib.request
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+
+
+def env_value(key):
+    """KEY from the environment, else from the repo's git-ignored .env.local (#15)."""
+    value = os.environ.get(key)
+    env_file = REPO_ROOT / ".env.local"
+    if value is None and env_file.exists():
+        for line in env_file.read_text().splitlines():
+            name, _, val = line.partition("=")
+            if name.strip() == key:
+                value = val.strip().strip("\"'")
+    return value or None
+
+
 WORK_DIR = Path(os.environ.get("RESTORE_WORK_DIR", Path.home() / "Projects" / "nishi-photo-restore"))
-WP_BASE = os.environ.get("WP_BASE_URL", "https://live-nishi-design-studio.pantheonsite.io").rstrip("/")
+WP_BASE = (env_value("WP_BASE_URL") or "https://live-nishi-design-studio.pantheonsite.io").rstrip("/")
 IMGIX_HOST = "nishidesignstudio.imgix.net"
 SITE_HOSTS = ["nishidesignstudio.com", "www.nishidesignstudio.com"]
 
@@ -106,11 +120,5 @@ def save_json(path, data):
 
 def upload_limit_mb():
     """Pantheon's upload limit in MB: WP_MAX_UPLOAD_MB from the environment, else from .env.local (#15)."""
-    value = os.environ.get("WP_MAX_UPLOAD_MB")
-    env_file = REPO_ROOT / ".env.local"
-    if value is None and env_file.exists():
-        for line in env_file.read_text().splitlines():
-            key, _, val = line.partition("=")
-            if key.strip() == "WP_MAX_UPLOAD_MB":
-                value = val.strip().strip("\"'")
+    value = env_value("WP_MAX_UPLOAD_MB")
     return float(value) if value else None

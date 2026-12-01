@@ -19,9 +19,6 @@ const HeroSliderFragment = `
 						spaceFeaturedImage {
 							sourceUrl
 						}
-						spaceFeaturedImageNew {
-							url
-						}
 					}
 				}
 			}

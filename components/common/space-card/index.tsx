@@ -152,8 +152,7 @@ export function SpaceCardBig({
 	year,
 	title,
 	href,
-	src,
-	imgSrc,
+	image,
 	slug,
 	...rest
 }) {
@@ -185,8 +184,8 @@ export function SpaceCardBig({
 								{year}
 							</YearText>
 						</Flex>
-						<ImgWrapBig>
-							<Image quality="100" alt={title} src={imgSrc || src} layout="fill" />
+						<ImgWrapBig data-image-slot="featured image">
+							{image && <Image quality="100" alt={title} src={image.src} layout="fill" />}
 						</ImgWrapBig>
 						<Flex flexDirection="column" flexGrow={1} className="right-box">
 							<Box
@@ -218,8 +217,7 @@ export default function SpaceCard({
 	year,
 	title,
 	href,
-	src,
-	imgSrc,
+	image,
 	slug,
 	...rest
 }) {
@@ -251,8 +249,8 @@ export default function SpaceCard({
 								{year}
 							</YearText>
 						</Flex>
-						<ImgWrap>
-							<Image quality="100" alt={title} src={imgSrc || src} layout="fill" />
+						<ImgWrap data-image-slot="featured image">
+							{image && <Image quality="100" alt={title} src={image.src} layout="fill" />}
 						</ImgWrap>
 						<Flex flexDirection="column" flexGrow={1} className="right-box">
 							<Box
