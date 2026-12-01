@@ -94,7 +94,7 @@ function BlogDetail({ slug }) {
 	const dateObj = new Date(date);
 	const dateString = `${dateObj.getMonth()}.${dateObj.getDate()}.${dateObj.getFullYear()}`;
 
-	const articles = normalizeBlogData(nodes);
+	const articles = normalizeBlogData(nodes) || [];
 
 	return (
 		<motion.div {...framerOptions}>
@@ -261,11 +261,14 @@ export async function getStaticProps(ctx) {
 			});
 	}
 
+	if (!hasResult) {
+		return { notFound: true, revalidate: 30 };
+	}
+
 	return {
 		props: {
 			urqlState: ssrCache.extractData(),
 			slug,
-			error: !hasResult,
 		},
 		revalidate: 30,
 	};
