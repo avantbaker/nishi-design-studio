@@ -9,7 +9,8 @@
     "dev": "export SET NODE_OPTIONS=--openssl-legacy-provider && next dev",
     "build": "export SET NODE_OPTIONS=--openssl-legacy-provider && next build",
     "start": "export SET NODE_OPTIONS=--openssl-legacy-provider && next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "check:images": "node scripts/check-images/index.mjs"
   },
   "dependencies": {
     "@formspree/react": "^2.2.4",
@@ -55,6 +56,7 @@
     "@types/react": "^17.0.30",
     "eslint": "^8.14.0",
     "eslint-config-next": "11.1.2",
+    "playwright-core": "1.65.2",
     "typescript": "^4.4.4"
   },
   "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"

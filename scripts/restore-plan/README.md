@@ -1,6 +1,6 @@
 # Restore plan
 
-Builds the **restore plan** for #14: which photo goes back into every image slot that used to show an imgix photo. These scripts only read: from live WordPress over the public REST API, from the Wayback Machine, and from Nishi's Drive through the read-only rclone remote `gdrive`. Nothing is written to WordPress. The restore writer in #17 does that, from the approved plan.
+Builds the **restore plan** for #14 (which photo goes back into every image slot that used to show an imgix photo), then writes the approved plan to WordPress. Steps 1 to 5 only read: from live WordPress over the public REST API, from the Wayback Machine, and from Nishi's Drive through the read-only rclone remote `gdrive`. Only step 6, the restore writer (#17), writes to WordPress, and only from the approved plan.
 
 Everything the scripts download or produce goes in `~/Projects/nishi-photo-restore/`, outside the repo. Set `RESTORE_WORK_DIR` to use a different folder.
 
@@ -24,8 +24,35 @@ Run each step from this folder with the venv's Python. Each step reads the previ
 | 3. Compare references with Drive files and record the evidence | `match.py` | `matches.json`, `cache/` |
 | 4. Choose a source for every slot, and cut tight crops | `plan.py` | `restore-plan.json`, `restore-plan.csv`, `crops/` |
 | 5. Build the side-by-side sheet for approval | `sheet.py` | `sheet/index.html` |
+| 6. Write the approved plan to WordPress: dry run first, then `--apply` | `write.py` | WordPress, and `restore-log.jsonl` |
 
 `plan.py` reads `WP_MAX_UPLOAD_MB` from the environment, or else from the repo's `.env.local`, to flag files over Pantheon's upload limit. It warns if neither has it.
+
+## Writing to WordPress
+
+`write.py` reads only `restore-plan.json` and the photo files it names. Pick the slots by their top-level ACF field, or take them all:
+
+```sh
+python write.py --field space_featured_image            # dry run for the Space featured images (#17)
+python write.py --field space_featured_image --apply    # write them to Live
+python write.py --all                                   # dry run for every slot (#18)
+```
+
+- **The dry run is the default.** It lists every change, grouped by post or page, with each field's current Live value next to the new one, and writes nothing. The developer reviews it before every real run. There is no rehearsal on Pantheon's Test environment.
+- **A real run** uploads each photo once through the REST media endpoint (`<space-slug>-<NN>.jpg`), then sets the ACF image fields, one update per post or page. A slot inside a repeater (`image_sections[1].images[3].image`) is written by sending the whole repeater back with only that image changed.
+- **Re-running is safe.** A slot whose field already holds its photo is skipped. A photo already uploaded is reused rather than uploaded again: one recorded in the log, or one with the target file name uploaded by the restore's own WordPress user (an upload whose answer was lost).
+- **Live changes are respected.** A slot whose field no longer holds what it held when the plan was built is skipped and reported, not overwritten.
+- **Nothing is deleted.** Backups that a restored photo replaces stay in the media library.
+- **Files over `WP_MAX_UPLOAD_MB`** are shrunk into `shrunk/` before upload. Every other file is uploaded as-is.
+- **Every change is logged** in `restore-log.jsonl` in the work folder, one JSON line each: uploads (file, media ID, URL) and field changes (old value → new value, with both URLs), so a mistake can be undone by hand in the WordPress admin.
+
+It logs in like a browser, because Pantheon drops the `Authorization` header (#15): it loads `wp-login.php` for WordPress's test cookie, posts `WP_USERNAME` and `WP_PASSWORD` from `.env.local`, gets a REST nonce from `admin-ajax.php?action=rest-nonce`, and sends it as `X-WP-Nonce` with the session cookies. On `rest_cookie_invalid_nonce` it logs in again.
+
+### Large photos on Pantheon
+
+Pantheon answers **502** when WordPress makes the resized copies of a large photo (seen at 24 MP and up). WordPress has usually saved the upload by then. The writer finds it, asks WordPress to finish the copies (`POST /wp/v2/media/<id>/post-process`, as the block editor does), and carries on. For the largest photos those requests fail too: the full-size file is saved and is what the site shows, but some of WordPress's own resized copies are missing. The writer warns, and the log entry says so.
+
+This WordPress doesn't make a `-scaled` copy of large images, so the site's image field points at the full-size original and Next's image optimization resizes from that.
 
 ## How a photo is identified
 
