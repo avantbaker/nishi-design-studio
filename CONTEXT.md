@@ -17,7 +17,7 @@ _Avoid_: image field, picture
 ### Restore
 
 **Restore**:
-Putting each of Nishi's existing photos back into the image slot it filled before imgix stopped serving it: same photo, same order. Choosing different photos is not part of a restore.
+Putting each of Nishi's existing photos back into the image slot it filled before imgix stopped serving it: same photo, same order, or the slot's backup when that photo can't be identified. Choosing different photos is not part of a restore.
 _Avoid_: migration, refresh, re-curation
 
 **Drive original**:
@@ -29,9 +29,9 @@ A copy of a former imgix photo saved by the Wayback Machine. Used as the photo i
 _Avoid_: cached image, snapshot
 
 **Backup**:
-A low-resolution copy of a photo that was already in WordPress before the restore. Used only when neither a Drive original nor an archived copy exists.
+The photo an image slot held in WordPress before the site switched to imgix, often at low resolution. It is usually a different photo from the one imgix later showed in that slot.
 _Avoid_: fallback, placeholder
 
 **Reference**:
-Any image that shows which photo used to fill an image slot (a backup or an archived copy). Used to identify the matching Drive original.
+Any image that shows which photo used to fill an image slot, used to find the matching Drive original. An archived copy shows the photo imgix showed; a backup shows only the photo the slot held before imgix.
 _Avoid_: thumbnail, preview
