@@ -1,8 +1,8 @@
 const NewsletterSectionFragment = `
   newsletterSection {
     newsletterTitle
-    newsletterImage {
-      url
+    newsletterPhoto {
+      sourceUrl
     }
   }
 `;

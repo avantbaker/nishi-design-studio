@@ -10,6 +10,7 @@ import { motion } from "framer-motion";
 import useMediaQuery from "hooks/use-media-query";
 import { framerOptions } from "lib/framer";
 import { expertiseRenderedMap } from "lib/urql/fragments/spaceDetailSection";
+import { wordpressImage } from "lib/wordpress-image";
 import { SpaceDetailsQuery } from "lib/urql/queries/pages";
 import { initUrqlClient, withUrqlClient } from "next-urql";
 import Image from "next/image";
@@ -203,14 +204,9 @@ const ResidencePage = ({ slug, error }) => {
     startYourSpace,
   } = data?.post;
 
-  const {
-    expertiseBanner,
-    expertiseContentTitle,
-    expertiseContent,
-    expertiseBottomBanner,
-    expertiseBannerImgix = {},
-    expertiseBottomBannerImgix = {},
-  } = spacesDetailSection;
+  const { expertiseContentTitle, expertiseContent } = spacesDetailSection;
+  const topBanner = wordpressImage(spacesDetailSection.expertiseBannerPhoto);
+  const bottomBanner = wordpressImage(spacesDetailSection.expertiseBottomBannerPhoto);
 
   const { imageSections } = imageGallery;
 
@@ -296,17 +292,11 @@ const ResidencePage = ({ slug, error }) => {
                     </Box>
                   </Flex>
                 )}
-                <BannerContainer>
-                  <Image
-                    quality="100"
-                    src={
-                      expertiseBannerImgix
-                        ? expertiseBannerImgix?.url
-                        : `/elements/residential/residence-detail.png`
-                    }
-                    layout="fill"
-                  />
-                </BannerContainer>
+                {topBanner && (
+                  <BannerContainer data-image-slot="top banner">
+                    <Image quality="100" src={topBanner.src} layout="fill" />
+                  </BannerContainer>
+                )}
                 <Flex flexDirection={["column", "column", "row"]}>
                   <Box width={[1, 1, 2 / 6]}>
                     <Text
@@ -327,23 +317,13 @@ const ResidencePage = ({ slug, error }) => {
                     />
                   </Box>
                 </Flex>
-                <StyledImageGrid wrap={false} images={galleryOne} />
-                <BannerContainer>
-                  <Image
-                    quality="100"
-                    src={
-                      expertiseBottomBannerImgix
-                        ? expertiseBottomBannerImgix?.url
-                        : `${
-                            isTablet
-                              ? "/elements/residential/residence-banner.png"
-                              : "/elements/residential/residence-banner-mobile.png"
-                          }`
-                    }
-                    layout="fill"
-                  />
-                </BannerContainer>
-                <StyledImageGrid wrap={false} images={galleryTwo} />
+                <StyledImageGrid wrap={false} images={galleryOne} slotName="gallery photo" />
+                {bottomBanner && (
+                  <BannerContainer data-image-slot="bottom banner">
+                    <Image quality="100" src={bottomBanner.src} layout="fill" />
+                  </BannerContainer>
+                )}
+                <StyledImageGrid wrap={false} images={galleryTwo} slotName="gallery photo" />
               </SRLWrapper>
             </Flex>
 
