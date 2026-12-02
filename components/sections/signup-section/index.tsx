@@ -167,6 +167,7 @@ export default function SignupSection({
                   quality="100"
                   className="center-image"
                   alt="Join the newsletter"
+                  data-image-slot="newsletter photo"
                   src={photo.src}
                   layout="fixed"
                   width="890px"
@@ -177,6 +178,7 @@ export default function SignupSection({
                   quality="100"
                   className="center-image"
                   alt="Join the newsletter"
+                  data-image-slot="newsletter photo"
                   src={photo.src}
                   width="446px"
                   height="424px"
