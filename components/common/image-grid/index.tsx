@@ -95,7 +95,7 @@ const ConditionalSRLWrapper = ({ shouldWrap, children, ...rest }) => {
 export default function ImageGrid({
   images,
   wrap = true,
-  slotName = undefined,
+  slotName,
   ...rest
 }) {
   const isMobileLarge = useMediaQuery(queries.minMobileLarge);

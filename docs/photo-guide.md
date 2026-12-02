@@ -20,13 +20,13 @@ Log in at **live-nishi-design-studio.pantheonsite.io/wp-admin**, as you do today
 - **Upload photos exactly as the photographer sends them.** Don't resize, crop or compress them first. The website makes the right size for each screen by itself.
 - You can upload a photo while you're choosing one: in the window that opens when you click **Add Image**, open the **Upload files** tab.
 - Large photos can take a minute to upload. If WordPress shows an error that mentions "post-processing" after a large photo, look in the **Media Library**: the photo is usually there and fine to use. If it isn't there, upload it again.
-- Give photos clear names before uploading, such as `something-so-cal-cool-12.jpg`, so you can find them later by searching the Media Library. Every photo we restored is named this way: the Space's name, then a number.
+- Give photos clear names before uploading, such as `something-so-cal-cool-12.jpg`, so you can find them later by searching the Media Library. Most photos we restored for a Space are named this way: the Space's name, then a number.
 
 ## Change a Space's featured image
 
-The featured image is the photo for a Space on the home page slider, on the Spaces page and at the top of the Space's own page.
+The featured image is the photo that stands for a Space on the **Spaces** page, in the "our spaces" slider on the **Expertise** page, and in the home page slider when the Space is one of those picked for it. The Space's own page doesn't show it: the photo at the top of a Space page is its Top Banner Photo (see the next section).
 
-1. In the menu on the left, click **Posts**. Each Space is a post, such as "something so-cal + cool".
+1. In the menu on the left, click **Posts**. Your Spaces are listed there, such as "something so-cal + cool".
 2. Click the Space's name to open it.
 3. Scroll down to the **Space Information** box and find **Featured Image**.
 
@@ -129,7 +129,7 @@ We put back every photo we could find. These places need a photo from you. Until
 | something masculine + rustic | Bottom Banner Photo, first gallery photo 1 |
 | something grand + generational | Bottom Banner Photo |
 
-The two missing featured images matter most: those Spaces show no photo on the home page slider or the Spaces page.
+The two missing featured images matter most: those Spaces show no photo on the **Spaces** page.
 
 **Expertise page:** the Header Photo.
 
