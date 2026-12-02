@@ -110,7 +110,7 @@ function About() {
 			<ContentWrap>
 				<TwoColumnOffsetSection {...twoColumnOffsetSection} />
 				<FullWidthFlex px={['initial', 'initial', rem(28), rem(28)]} pb={rem(86)}>
-					<ImageGrid images={firstSection?.images || []} />
+					<ImageGrid images={firstSection?.images || []} slotName="about grid photo" />
 				</FullWidthFlex>
 			</ContentWrap>
 			<StartYourSpace {...startYourSpace} />
