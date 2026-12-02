@@ -9,7 +9,8 @@ import { PrimaryButton } from "components/common/button";
 import { breakpoints, queries } from "styles/media";
 import useMediaQuery from "hooks/use-media-query";
 import { useForm } from "@formspree/react";
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect } from "react";
+import { wordpressImage } from "lib/wordpress-image";
 
 const Container = styled.div`
   background: ${theme.colors.brown};
@@ -106,13 +107,9 @@ const GoldLineRight = styled.img`
   }
 `;
 
-const myLoader = ({ src, width, quality }) => {
-  return `${src}?w=${width}&q=100`;
-};
-
 export default function SignupSection({
   newsletterTitle: title,
-  newsletterImage: image,
+  newsletterPhoto,
   isHideLogoBottom = false,
   children,
 }) {
@@ -128,13 +125,8 @@ export default function SignupSection({
     }
   }, [state]);
 
-  const newsletterImage = useMemo(() => {
-    const hasImage = image && image?.url;
-    const qs = "?w=1770&h=1770&q=90&fit=clip";
-    const currentImage = hasImage && `${hasImage}${qs}`;
-    const DETAULT_IMG = `https://nishidesignstudio.imgix.net/something-socal/12.jpg${qs}`;
-    return currentImage || DETAULT_IMG;
-  }, [image]);
+  // The newsletter photo, or null when its image slot is empty.
+  const photo = wordpressImage(newsletterPhoto);
 
   return (
     <Container isHideLogoBottom={true}>
@@ -168,28 +160,30 @@ export default function SignupSection({
 					</Form>
 				</Flex> */}
         <Flex justifyContent="center" px={[rem(20), rem(20), 0]}>
-          {children ? (
-            children
-          ) : isTablet ? (
-            <Image
-              quality="100"
-              className="center-image"
-              alt="Join the newsletter"
-              src={newsletterImage}
-              layout="fixed"
-              width="890px"
-              height="466px"
-            />
-          ) : (
-            <Image
-              quality="100"
-              className="center-image"
-              alt="Join the newsletter"
-              src={newsletterImage}
-              width="446px"
-              height="424px"
-            />
-          )}
+          {children ||
+            (photo &&
+              (isTablet ? (
+                <Image
+                  quality="100"
+                  className="center-image"
+                  alt="Join the newsletter"
+                  data-image-slot="newsletter photo"
+                  src={photo.src}
+                  layout="fixed"
+                  width="890px"
+                  height="466px"
+                />
+              ) : (
+                <Image
+                  quality="100"
+                  className="center-image"
+                  alt="Join the newsletter"
+                  data-image-slot="newsletter photo"
+                  src={photo.src}
+                  width="446px"
+                  height="424px"
+                />
+              )))}
           <GoldLineLeft src="/elements/goldlines/Gold-Line-6.png" />
           <GoldLineRight src="/images/gold-line-four.png" />
         </Flex>
