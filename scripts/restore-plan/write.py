@@ -434,6 +434,13 @@ def upload_photo(wp, planner, change):
     return media
 
 
+def written_value(new):
+    """The value sent to ACF for an image field. A clear is sent as 0, which ACF
+    stores as no image: ACF skips a null field inside a repeater row, so the old
+    photo would stay."""
+    return 0 if new is None else new
+
+
 def apply(wp, planner, changes):
     todo = [c for c in changes if c["action"] in ("upload", "set", "clear")]
     uploaded = {}  # a photo that fills several slots is uploaded once
@@ -453,26 +460,33 @@ def apply(wp, planner, changes):
         fields = {}
         for change in owner_changes:
             tokens = path_tokens(change["row"]["image_field"])
+            value = written_value(change["new"])
             if len(tokens) == 1:
-                fields[tokens[0]] = change["new"]
+                fields[tokens[0]] = value
                 continue
             # A repeater is written back whole, with only this image changed.
             if tokens[0] not in fields:
                 schema = schema or wp.acf_schema(owner)
                 fields[tokens[0]] = conform(copy.deepcopy(acf[tokens[0]]), schema[tokens[0]])
-            set_path(fields[tokens[0]], tokens[1:], change["new"])
+            set_path(fields[tokens[0]], tokens[1:], value)
         result = wp.update_acf(owner, fields)
+        # Log every field the update changed before stopping on one it didn't,
+        # so the log always matches Live.
+        unchanged = []
         for change in owner_changes:
             row = change["row"]
             now = media_id(get_path(result, path_tokens(row["image_field"])))
             if now != change["new"]:
-                raise SystemExit(f"{row['slot']}: WordPress holds {now} after the update, expected {change['new']}.")
+                unchanged.append(f"{row['slot']}: WordPress holds {now} after the update, expected {change['new']}.")
+                continue
             old = planner.media(change["live"]) if change["live"] else None
             new = planner.media(change["new"]) if change["new"] else None
             log({"action": "clear" if change["new"] is None else "set", "slot_id": row["slot_id"], "slot": row["slot"],
                  "owner": owner, "field": row["image_field"], "old": change["live"], "new": change["new"],
                  "old_url": old and old["source_url"], "new_url": new and new["source_url"]})
             print(f"  {row['slot']}: {describe_media(planner, change['live'])} -> {describe_media(planner, change['new'])}")
+        if unchanged:
+            raise SystemExit("\n".join(unchanged))
 
 
 def main():

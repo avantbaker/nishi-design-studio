@@ -39,12 +39,12 @@ python write.py --all                                   # dry run for every slot
 ```
 
 - **The dry run is the default.** It lists every change, grouped by post or page, with each field's current Live value next to the new one, and writes nothing. The developer reviews it before every real run. There is no rehearsal on Pantheon's Test environment.
-- **A real run** uploads each photo once through the REST media endpoint (`<space-slug>-<NN>.jpg`), then sets the ACF image fields, one update per post or page. A slot inside a repeater (`image_sections[1].images[3].image`) is written by sending the whole repeater back with only that image changed.
+- **A real run** uploads each photo once through the REST media endpoint (`<space-slug>-<NN>.jpg`), then sets the ACF image fields, one update per post or page. A slot inside a repeater (`image_sections[1].images[3].image`) is written by sending the whole repeater back with only that image changed. A slot that must be cleared is sent as `0`, which ACF stores as no image: ACF skips a `null` inside a repeater row, so the old photo would stay.
 - **Re-running is safe.** A slot whose field already holds its photo is skipped. A photo already uploaded is reused rather than uploaded again: one recorded in the log, or one with the target file name uploaded by the restore's own WordPress user (an upload whose answer was lost).
 - **Live changes are respected.** A slot whose field no longer holds what it held when the plan was built is skipped and reported, not overwritten.
 - **Nothing is deleted.** Backups that a restored photo replaces stay in the media library.
 - **Files over `WP_MAX_UPLOAD_MB`** are shrunk into `shrunk/` before upload. Every other file is uploaded as-is.
-- **Every change is logged** in `restore-log.jsonl` in the work folder, one JSON line each: uploads (file, media ID, URL) and field changes (old value → new value, with both URLs), so a mistake can be undone by hand in the WordPress admin.
+- **Every change is logged** in `restore-log.jsonl` in the work folder, one JSON line each: uploads (file, media ID, URL) and field changes (old value → new value, with both URLs), so a mistake can be undone by hand in the WordPress admin. If WordPress doesn't hold the expected value after an update, the writer still logs the fields that did change, then stops.
 
 It logs in like a browser, because Pantheon drops the `Authorization` header (#15): it loads `wp-login.php` for WordPress's test cookie, posts `WP_USERNAME` and `WP_PASSWORD` from `.env.local`, gets a REST nonce from `admin-ajax.php?action=rest-nonce`, and sends it as `X-WP-Nonce` with the session cookies. On `rest_cookie_invalid_nonce` it logs in again.
 
