@@ -31,16 +31,21 @@ export const createSlideMap = function (slides, currentIndex) {
 };
 
 export const buildPostQueryByCategory = (category?: Categories) => {
-	const where = category ? `, where: { categoryName: "${category}" }` : '';
-	// Without `first`, WordPress returns only 10 Spaces. 100 is the most it allows.
+	let query = ' ';
+	if (category) {
+		query = `(where: { categoryName: "${category}" }) `;
+	}
 	return `
 		{
-			posts(first: 100${where}) {
+			posts${query}{
 				nodes {
 					id
 					title
 					slug
 					spaceInformation {
+						spaceFeaturedImageNew {
+							url
+						}
 						spaceLocation
 						spaceYear
 						spaceFeaturedImage {

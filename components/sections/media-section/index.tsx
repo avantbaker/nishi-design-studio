@@ -8,7 +8,6 @@ import { rem } from 'polished';
 import Text from 'components/common/text';
 import { SecondaryButton } from 'components/common/button';
 import { breakpoints } from 'styles/media';
-import { wordpressImage } from 'lib/wordpress-image';
 import { useState } from 'react';
 
 const FullWidthContainer = styled.section`
@@ -114,16 +113,14 @@ export default function MediaSection({
 						mt={rem(24)}
 					>
 						{releases.map(({ pressRelease }, idx) => {
-							const logo = wordpressImage(pressRelease?.pressRelease?.pressLogo);
-							// An empty image slot renders nothing.
-							if (!logo) return null;
+							const { pressLogo } = pressRelease?.pressRelease;
 							return (
 								<CustomImageContainer
 									onClick={() => {
 										setCurrentRelease(releases[idx]);
 										setActive(idx);
 									}}
-									src={logo.src}
+									src={pressLogo?.sourceUrl || '/images/press-image.png'}
 									active={!!(active === idx)}
 									key={`img-${idx}`}
 								/>

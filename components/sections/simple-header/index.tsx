@@ -5,7 +5,6 @@ import styled from 'styled-components';
 import theme from 'styles/theme';
 import { breakpoints } from 'styles/media';
 import { rem } from 'polished';
-import { wordpressImage } from 'lib/wordpress-image';
 
 const Container = styled.section`
 	position: relative;
@@ -81,21 +80,25 @@ const LineWrap = styled.div`
 export default function SimpleHeader({
 	simpleTitle: title,
 	simpleSubtitle: subTitle,
-	simplePhoto,
+	simpleImage: src,
 }) {
-	// The page's header photo, or null when its image slot is empty.
-	const photo = wordpressImage(simplePhoto);
 	return (
 		<Container>
 			<LineWrap>
 				<Image quality="100" alt="" layout="fill" src="/images/gold-line-four.png" />
 			</LineWrap>
 			<Flex flexDirection={['column', 'column', 'row']} pr={[rem(55), rem(55), rem(24)]}>
-				{photo && (
-					<Box className="left-box" width={[1]} data-image-slot="page header">
-						<Image quality="100" alt="Nishi About" src={photo.src} layout="fill" />
-					</Box>
-				)}
+				<Box className="left-box" width={[1]}>
+					<Image
+						quality="100"
+						alt="Nishi About"
+						src={
+							`${src?.url}?w=1700&h=1700&fit=clip&q=80s&auto=format&wm=webp` ||
+							'/images/about-header-image.png'
+						}
+						layout="fill"
+					/>
+				</Box>
 				<Box
 					width={[1, 1, 'auto']}
 					className="right-box"
