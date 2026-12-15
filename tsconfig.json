@@ -20,6 +20,6 @@
 		"isolatedModules": true,
 		"jsx": "preserve"
 	},
-	"include": ["next-env.d.ts", "pages/**/*", "styles/**/*"],
-	"exclude": ["node_modules/*", "old_pages/*", "components/*", "lib/*", "hooks/*"]
+	"include": ["**/*"],
+	"exclude": ["node_modules/*", "coming_soon_pages/*"]
 }

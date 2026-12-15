@@ -61,7 +61,7 @@ export default function ResidentialSection({ posts = [], title }) {
 					>
 						{title} spaces
 					</Text>
-					{normalizePosts(posts, { w: 1200, h: 1200, q: 80 }).map((space) => {
+					{normalizePosts(posts).map((space) => {
 						return <SpaceCardBig key={space.title} {...space} />;
 					})}
 				</ContentWrap>

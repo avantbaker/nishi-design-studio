@@ -78,12 +78,8 @@ const HeroSlider = ({ handleCategoryClick, featuredPosts }) => {
 							<EmblaContainer className="embla__container">
 								{currentPosts.map((slide, idx) => {
 									return (
-										<ImageWrap key={`${slide.imgSrc}-${idx}`}>
-											<Image
-												quality="100"
-												src={slide.imgSrc || slide.src}
-												layout="fill"
-											/>
+										<ImageWrap key={`${slide.image?.src}-${idx}`} data-image-slot="featured image">
+											{slide.image && <Image quality="100" src={slide.image.src} layout="fill" />}
 										</ImageWrap>
 									);
 								})}
@@ -121,7 +117,7 @@ const HeroSlider = ({ handleCategoryClick, featuredPosts }) => {
 							<StyledPagerList>
 								{currentPosts.map((item, idx) => (
 									<li
-										key={`${item.imgSrc}-${idx}`}
+										key={`${item.image?.src}-${idx}`}
 										className={idx === currentIndex ? 'selected' : ''}
 									>
 										<a
