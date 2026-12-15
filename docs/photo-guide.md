@@ -1,12 +1,3 @@
-<!--
-Draft for Nishi (#18). Before sending (#19):
-- It describes the admin as it will be once #19 deletes the old link fields ("Featured Image (ImgIX)",
-  the "Imgix" banner fields, the "Imgix Url" column, "Simple Image", the newsletter "Image" link and
-  "Use Default Images"). Check every step against the admin after #19.
-- Replace each [Screenshot: …] placeholder with a screenshot.
-- Update "Your first edits" if anything has been fixed since.
--->
-
 # Changing the photos on your website
 
 Every photo on your website comes from the WordPress **Media Library**. Each place a photo appears on the site has one photo field in WordPress. To change a photo, you open the page or Space, click the photo field, and pick a different photo.
@@ -30,7 +21,7 @@ The featured image is the photo that stands for a Space on the **Spaces** page, 
 2. Click the Space's name to open it.
 3. Scroll down to the **Space Information** box and find **Featured Image**.
 
-   [Screenshot: the Space Information box, with Featured Image highlighted]
+   ![The Space Information box, with the Featured Image field highlighted](photo-guide/space-featured-image.jpg)
 
 4. Hover over the photo and click the **✕** in its corner. This only takes the photo out of the field: it stays in your Media Library.
 5. Click **Add Image**, pick a photo from the Media Library or upload one, then click **Select**.
@@ -46,36 +37,38 @@ Each Space page has a wide banner photo above its first gallery and another betw
 2. Scroll down to the **Spaces Detail Section** box.
 3. Change **Top Banner Photo** or **Bottom Banner Photo** the same way as the featured image.
 
-   [Screenshot: the Spaces Detail Section box, with Top Banner Photo and Bottom Banner Photo highlighted]
+   ![The Spaces Detail Section box, with Top Banner Photo and Bottom Banner Photo highlighted](photo-guide/space-banners.jpg)
 
 4. Click **Update**.
 
 If a banner photo is empty, the Space page simply leaves that banner out.
 
-## Add or reorder gallery photos
+## Change or reorder gallery photos
 
-Each Space page has up to two galleries of photos. Both are in the **Image Gallery** box.
+Each Space page has one or two galleries. Every gallery has exactly **six spots**, and the website leaves out any spot without a photo.
 
 1. Open the Space, as in steps 1 and 2 of "Change a Space's featured image".
-2. Scroll down to the **Image Gallery** box. Under **Image Sections**, the first row is the first gallery and the second row is the second gallery. Each gallery has its own list of **Images**, one row per photo.
+2. Scroll down to the **Image Gallery** box. The first group of six rows is the first gallery, and the second group is the second gallery.
 
-   [Screenshot: the Image Gallery box, showing the two galleries and their rows of photos]
+   ![The Image Gallery box, where the first gallery ends and the second begins](photo-guide/gallery-two-lists.jpg)
 
 **To change a photo:** hover over it, click the **✕** in its corner, then click **Add Image** and pick a different photo.
 
-**To add a photo:**
+**To fill an empty spot:** click **Add Image** in that row and pick a photo.
 
-1. Click **Add Row** at the bottom of that gallery's list.
-2. In the new row, click **Add Image** and pick the photo.
-3. Fill in **width** and **height**. These set the size of the photo's tile on the page, not the photo itself. Copy them from a row above: width is always **342**, and height is **452** for a tall photo, **323** for a wide one. The other heights in use are **549** (extra tall) and **226** (short).
+   ![A gallery row with no photo, with its Add Image button highlighted](photo-guide/gallery-empty-spot.jpg)
 
-   [Screenshot: a new gallery row with Image, width and height filled in]
+**To take a photo off the page:** hover over it and click the **✕**, then leave the spot empty. The photo stays in your Media Library.
 
 **To reorder photos:** drag a row up or down by the number on its left. Photos appear on the page in the order of the rows.
 
-   [Screenshot: dragging a gallery row by its number]
+   ![A gallery row being dragged up by its number](photo-guide/gallery-drag.jpg)
 
-**To remove a photo:** hover over the row and click the minus (−) icon on its right. This takes the photo off the page. It stays in your Media Library.
+**Width and height** set the size of the photo's tile on the page, not the photo itself. Width is always **342**. Height is usually **452** for a tall photo or **323** for a wide one. The other heights in use are **549** (extra tall) and **226** (short).
+
+**To add a second gallery** to a Space that has only one: click **Add Row** at the bottom of the **Image Gallery** box. Six new spots appear. The website shows two galleries at most, so don't add a third.
+
+> **Be careful with the − button beside a whole gallery.** It removes all six spots at once. If you click it by accident, leave the page without clicking **Update**.
 
 Click **Update** when you're done.
 
@@ -88,7 +81,7 @@ The About and Expertise pages each have a large photo at the top.
 1. In the menu on the left, click **Pages**, then click **About** or **Expertise**.
 2. Scroll down to the **Simple Header** box and find **Header Photo**.
 
-   [Screenshot: the Simple Header box, with Header Photo highlighted]
+   ![The Simple Header box, with the Header Photo field highlighted](photo-guide/header-photo.jpg)
 
 3. Change it the same way as a featured image, then click **Update**.
 
@@ -96,7 +89,7 @@ The About and Expertise pages each have a large photo at the top.
 
 The large photo above the footer on the Home, Blog and Contact pages is in each page's **Newsletter Section** box, as **Newsletter Photo**. Each page has its own.
 
-[Screenshot: the Newsletter Section box, with Newsletter Photo highlighted]
+![The Newsletter Section box, with the Newsletter Photo field highlighted](photo-guide/newsletter-photo.jpg)
 
 ## Don't change the Custom Fields settings
 
@@ -104,7 +97,7 @@ The menu on the left has an item called **Custom Fields**. It holds the setup th
 
 Please don't open **Custom Fields**. Everything in this guide is done from **Posts** and **Pages**. If you think a field needs to change, ask your developer.
 
-[Screenshot: the left-hand menu, with Custom Fields marked "don't change"]
+![The left-hand menu, with Custom Fields marked "Don't change"](photo-guide/menu-custom-fields.jpg)
 
 ## Your first edits
 
@@ -133,13 +126,13 @@ The two missing featured images matter most: those Spaces show no photo on the *
 
 **Expertise page:** the Header Photo.
 
-A gallery row with no photo is left out of the page, so that gallery shows one photo fewer. You can pick a photo for the row, or remove the row.
+A gallery spot with no photo is left out of the page, so that gallery shows one photo fewer until you pick one.
 
 Some gallery photos are the ones that gallery showed in early 2022, because we couldn't tell which photo replaced them later. If a gallery doesn't look the way you remember, change it as described above.
 
-### Gallery rows that were already empty
+### Gallery spots that were already empty
 
-These rows had no photo before the restore either:
+These spots had no photo before the restore either:
 
 - something masculine + rustic: second gallery, photos 4, 5 and 6
 - something hollywood regency: second gallery, photo 6
