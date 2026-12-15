@@ -255,7 +255,7 @@ export async function getStaticProps(ctx) {
 			.query(BlogDetailsQuery, { slug })
 			.toPromise()
 			.then((result) => {
-				if (result?.data?.post) {
+				if (result?.data?.article) {
 					hasResult = true;
 				}
 			});
