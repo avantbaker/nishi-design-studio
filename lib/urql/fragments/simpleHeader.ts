@@ -1,9 +1,9 @@
 export default `
   simpleHeader {
-    simplePhoto {
-      sourceUrl
+    simpleImage {
+      url
     }
-    simpleSubtitle
-    simpleTitle
+    simpleSubtitle 
+    simpleTitle 
   }
 `;

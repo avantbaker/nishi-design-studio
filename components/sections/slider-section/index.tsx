@@ -23,7 +23,6 @@ import {
 	RightBox,
 } from './styles';
 import { normalizePosts } from 'components/common/hero-slider/utils';
-import { wordpressImage } from 'lib/wordpress-image';
 
 const HeroSlider = ({
 	heroTitle: title,
@@ -35,10 +34,9 @@ const HeroSlider = ({
 }) => {
 	const [currentIndex, setSelectedIndex] = useState(0);
 	const isTablet = useMediaQuery(queries.minTablet);
-	// Each slide's `image` is what Next's image component needs, or null for an empty image slot.
 	const featuredSlides = isFeatured
-		? normalizePosts(featuredPosts)
-		: slides.map((slide) => ({ ...slide, image: wordpressImage(slide?.image) }));
+		? normalizePosts(featuredPosts, { w: 2560, h: 2560, q: 90 })
+		: slides;
 	const [emblaRef, emblaApi] = useEmblaCarousel({ slidesToScroll: 1 });
 	const [, setPrevBtnEnabled] = useState(false);
 	const [, setNextBtnEnabled] = useState(false);
@@ -70,11 +68,12 @@ const HeroSlider = ({
 							<EmblaContainer className="embla__container">
 								{featuredSlides.map((slide, idx) => {
 									return (
-										<ImageWrap
-											key={`${slide.image?.src}-${idx}`}
-											data-image-slot={isFeatured ? 'featured image' : undefined}
-										>
-											{slide.image && <Image quality="100" src={slide.image.src} layout="fill" />}
+										<ImageWrap key={`${slide?.image?.uri || slide?.imgSrc}-${idx}`}>
+											<Image
+												quality="100"
+												src={`${slide?.image?.sourceUrl || slide?.imgSrc}`}
+												layout="fill"
+											/>
 										</ImageWrap>
 									);
 								})}
@@ -107,7 +106,7 @@ const HeroSlider = ({
 							<StyledPagerList lineWidth={pagerMap[currentIndex]}>
 								{featuredSlides.map((slide, idx) => (
 									<li
-										key={`${slide.image?.src}-${idx}`}
+										key={`${slide?.image?.uri || slide?.imgSrc}-${idx}`}
 										className={idx === currentIndex ? 'selected' : ''}
 									>
 										<a onClick={() => emblaApi.scrollTo(idx)}>{`0${idx + 1}`}</a>

@@ -5,7 +5,6 @@ import MasonryGrid from "react-masonry-css";
 import { SRLWrapper } from "simple-react-lightbox";
 import styled from "styled-components";
 import { breakpoints, queries } from "styles/media";
-import { wordpressImage } from "lib/wordpress-image";
 
 const Container = styled.section`
   position: relative;
@@ -90,15 +89,14 @@ const ConditionalSRLWrapper = ({ shouldWrap, children, ...rest }) => {
     </SRLWrapper>
   );
 };
-// `images` are the grid's rows: a WordPress image field and the tile's size.
-// A row whose image slot is empty renders nothing.
 export default function ImageGrid({
   images,
   wrap = true,
-  slotName,
+  defaults = [],
   ...rest
 }) {
   const isMobileLarge = useMediaQuery(queries.minMobileLarge);
+  const finalImages = defaults?.length > 0 ? defaults : images;
   return images ? (
     <ConditionalSRLWrapper callbacks={callbacks} shouldWrap={wrap}>
       <Container {...rest}>
@@ -107,17 +105,26 @@ export default function ImageGrid({
           className="my-masonry-grid"
           columnClassName="my-masonry-grid_column"
         >
-          {images.map(({ image, width, height }, idx) => {
-            const photo = wordpressImage(image);
-            return photo ? (
+          {finalImages.map(({ image, imgixUrl, width, height }, idx) => {
+            const ixUrl =
+              imgixUrl?.url &&
+              `${imgixUrl?.url}?w=1700&h=1700&fit=clip&q=80s&auto=format&wm=webp`;
+            const imageUrl = image?.sourceUrl;
+            const imgSrc = ixUrl || imageUrl;
+            return imgSrc ? (
               <ImgWrapper
                 key={`image-${idx}`}
                 isMobileLarge={isMobileLarge}
                 width={width}
                 height={height}
-                data-image-slot={slotName}
               >
-                <Image quality="100" layout="fill" src={photo.src} />
+                <Image
+                  quality="100"
+                  layout="fill"
+                  placeholder="blur"
+                  blurDataURL={imgSrc}
+                  src={imgSrc}
+                />
               </ImgWrapper>
             ) : null;
           })}

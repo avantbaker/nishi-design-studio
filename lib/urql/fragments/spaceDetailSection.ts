@@ -21,13 +21,13 @@ export const expertiseRenderedMap = {
 export default `
   spacesDetailSection {
     expertiseRendered
-    expertiseBannerPhoto {
-      sourceUrl
-    }
+		expertiseBannerImgix {
+			url
+		}
     expertiseContentTitle
     expertiseContent
-    expertiseBottomBannerPhoto {
-      sourceUrl
-    }
+		expertiseBottomBannerImgix {
+			url
+		}
   }
 `;

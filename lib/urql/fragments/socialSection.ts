@@ -1,5 +1,6 @@
 const SocialSectionFragment = `
   socialSection {
+    useDefaults
     socialTitle
     socialImages {
       image {
@@ -7,6 +8,9 @@ const SocialSectionFragment = `
       }
       width
       height
+      imgixUrl {
+        url
+      }
     }
     socialLinkUrl {
       title
