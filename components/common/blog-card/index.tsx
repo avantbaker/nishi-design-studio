@@ -8,6 +8,7 @@ import { SecondaryButton } from 'components/common/button';
 import { breakpoints } from 'styles/media';
 import theme from 'styles/theme';
 import ChopLines from 'chop-lines';
+import { formatDate } from 'lib/format-date';
 
 const AnchorContainer = styled.a`
 	:hover img {
@@ -48,8 +49,6 @@ const StyledButton = styled(SecondaryButton)`
 `;
 
 export default function BlogCard({ title, date, description, slug, tags, src, ...rest }) {
-	const dateObj = new Date(date);
-	const dateString = `${dateObj.getMonth()}.${dateObj.getDate()}.${dateObj.getFullYear()}`;
 	return (
 		<Link href={`/blog/${slug}`} passHref>
 			<AnchorContainer {...rest}>
@@ -66,7 +65,7 @@ export default function BlogCard({ title, date, description, slug, tags, src, ..
 							color={theme.colors.gray}
 							mb={[rem(10), rem(10), rem(5)]}
 						>
-							{dateString}
+							{formatDate(date)}
 						</Text>
 						<ChopLines maxHeight={95}>
 							<Text

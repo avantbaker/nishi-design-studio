@@ -24,6 +24,7 @@ import {
 	SpaceDetailsQuery,
 } from 'lib/urql/queries/pages';
 import { getData } from 'lib/utils';
+import { formatDate } from 'lib/format-date';
 import { normalizeBlogData } from 'pages/api/mocks';
 
 const PageContent = styled.section`
@@ -91,9 +92,6 @@ function BlogDetail({ slug }) {
 	const { blog, date, tags, title } = getData('article', results);
 	const { nodes } = getData('articles', results) || {};
 
-	const dateObj = new Date(date);
-	const dateString = `${dateObj.getMonth()}.${dateObj.getDate()}.${dateObj.getFullYear()}`;
-
 	const articles = normalizeBlogData(nodes) || [];
 
 	return (
@@ -119,7 +117,7 @@ function BlogDetail({ slug }) {
 									variant="bodySmall"
 									color={theme.colors.gray}
 								>
-									{dateString}
+									{formatDate(date)}
 								</Text>
 								<Text variant="bodySmall" fontSize={rem(15)} color={theme.colors.gray}>
 									{tags?.nodes?.map(

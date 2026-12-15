@@ -34,11 +34,9 @@ export function normalizeBlogData(articles = []) {
 		articles &&
 		articles.length > 0 &&
 		articles?.map(({ title, date, blog, slug, tags }) => {
-			const currentDate = new Date(date);
-			const formattedDate = `${currentDate.getMonth()}.${currentDate.getDate()}.${currentDate.getFullYear()}`;
 			return {
 				title: title,
-				date: formattedDate || '',
+				date,
 				description: blog?.blogcontent,
 				tags: tags?.nodes || [],
 				src: blog?.blogimage?.sourceUrl || '/elements/blog/blog-1.png',
