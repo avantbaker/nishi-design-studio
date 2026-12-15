@@ -10,6 +10,7 @@ import { ArrowLeft, ArrowRight } from 'components/common/slider/styles';
 import { rem } from 'polished';
 import { PagerList } from 'components/common/slider/styles';
 import { mockDarkSliderData } from 'pages/api/mocks';
+import { wordpressImage } from 'lib/wordpress-image';
 import image from 'next/image';
 
 const Container = styled.section`
@@ -171,8 +172,10 @@ const DarkSlider = ({
 }) => {
 	const { currentIndex, scrollPrev, scrollNext, emblaRef, emblaApi } =
 		useCustomCarousel();
-	const pagerMap = images && images.map(convertToPercentages);
-	const processImages = useDefaults ? DEFAULT_SLIDES : images;
+	// An empty image slot renders nothing, so a slide with no photo is left out.
+	const photoSlides = images?.filter((slide) => wordpressImage(slide?.image));
+	const pagerMap = photoSlides && photoSlides.map(convertToPercentages);
+	const processImages = useDefaults ? DEFAULT_SLIDES : photoSlides;
 	return (
 		<>
 			<Container>
@@ -211,7 +214,7 @@ const DarkSlider = ({
 								<StyledDarkCard
 									className={idx === currentIndex && 'active'}
 									key={`idx-${idx}`}
-									src={image?.sourceUrl || '/images/your-space-ng.png'}
+									src={image.sourceUrl}
 								/>
 							))}
 					</EmblaContainer>
